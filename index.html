@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcos Dias e Marisol Sales | Corretores de Planos de Saúde</title>
+<meta name="description" content="Corretores credenciados Hapvida em São Paulo, Fortaleza e Goiânia. Encontre o plano de saúde ideal para você e sua família.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0A2540;
+    --navy-deep: #061829;
+    --blue: #1E5F8C;
+    --teal: #1B998B;
+    --white: #FFFFFF;
+    --paper: #F7F9FA;
+    --ink-soft: #5A6B7A;
+    --line: #E2E8ED;
+
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  *{margin:0; padding:0; box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family: var(--font-body);
+    color: var(--navy);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg{display:block; max-width:100%;}
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ============ HEADER ============ */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 18px 24px;
+  }
+
+  .brand{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+  }
+
+  .brand span{
+    display:block;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .header-cta{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background: var(--teal);
+    color: var(--white);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .header-cta:hover{
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(27,153,139,0.35);
+  }
+
+  .header-cta svg{width:16px; height:16px;}
+
+  /* ============ HERO ============ */
+  .hero{
+    position: relative;
+    background: var(--navy);
+    background-image:
+      radial-gradient(ellipse 700px 500px at 88% -10%, rgba(30,95,140,0.55), transparent 60%),
+      radial-gradient(ellipse 600px 400px at -5% 100%, rgba(27,153,139,0.18), transparent 60%);
+    color: var(--white);
+    overflow: hidden;
+    padding: 88px 0 110px;
+  }
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #BFD8E8;
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+
+  .eyebrow::before{
+    content:'';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 4px rgba(27,153,139,0.25);
+  }
+
+  .hero h1{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.3rem, 4.2vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    max-width: 19ch;
+  }
+
+  .hero h1 em{
+    font-style: italic;
+    font-weight: 500;
+    color: #9FD8CC;
+  }
+
+  .hero p.lead{
+    margin-top: 22px;
+    font-size: 1.1rem;
+    color: #C9D6E2;
+    max-width: 42ch;
+  }
+
+  .hero-actions{
+    margin-top: 36px;
+    display:flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .btn-primary{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background: var(--teal);
+    color: var(--white);
+    padding: 16px 28px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn-primary:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(27,153,139,0.4);
+  }
+
+  .btn-primary svg{width:20px; height:20px;}
+
+  .btn-ghost{
+    display:inline-flex;
+    align-items:center;
+    padding: 16px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.96rem;
+  }
+
+  .hero-trust{
+    margin-top: 40px;
+    display:flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .trust-item{
+    font-size: 0.82rem;
+    color: #AFC4D4;
+  }
+
+  .trust-item strong{
+    display:block;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* Card visual - signature element */
+  .card-stack{
+    position: relative;
+    height: 380px;
+  }
+
+  .health-card{
+    position: absolute;
+    width: 340px;
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+  }
+
+  .health-card.back{
+    background: linear-gradient(135deg, #14406B, #0A2540);
+    top: 40px;
+    left: 30px;
+    transform: rotate(-6deg);
+    opacity: 0.85;
+  }
+
+  .health-card.front{
+    background: linear-gradient(135deg, #1E5F8C, #0F3B5C);
+    top: 0;
+    left: 0;
+    transform: rotate(3deg);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .card-top{
+    display:flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .card-label{
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9FD8CC;
+    font-weight: 700;
+  }
+
+  .card-pulse{
+    width: 34px;
+    height: 20px;
+  }
+
+  .card-name{
+    margin-top: 50px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .card-sub{
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: #BFD8E8;
+  }
+
+  .card-bottom{
+    margin-top: 38px;
+    display:flex;
+    justify-content: space-between;
+    align-items:flex-end;
+  }
+
+  .card-bottom .label{
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8FB4CC;
+  }
+
+  .card-bottom .value{
+    font-size: 0.9rem;
+    color: var(--white);
+    font-weight: 600;
+    margin-top: 3px;
+  }
+
+  /* ============ SECTION GENERIC ============ */
+  section.block{
+    padding: 96px 0;
+  }
+
+  .section-head{
+    max-width: 640px;
+    margin-bottom: 56px;
+  }
+
+  .section-eyebrow{
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .section-head h2{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    letter-spacing: -0.01em;
+    color: var(--navy);
+  }
+
+  .section-head p{
+    margin-top: 14px;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+  }
+
+  /* ============ BENEFITS ============ */
+  .benefits{
+    background: var(--paper);
+  }
+
+  .benefit-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .benefit{
+    background: var(--white);
+    padding: 36px 30px;
+  }
+
+  .benefit .num{
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--teal);
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+
+  .benefit h3{
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .benefit p{
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  /* ============ HOW IT WORKS ============ */
+  .steps{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    counter-reset: step;
+  }
+
+  .step{
+    position: relative;
+    padding-top: 8px;
+  }
+
+  .step::before{
+    counter-increment: step;
+    content: counter(step);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+  }
+
+  .step h4{
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .step p{
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  /* ============ COVERAGE AREA ============ */
+  .coverage{
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .coverage .section-head h2,
+  .coverage .section-head p{
+    color: var(--white);
+  }
+
+  .coverage .section-head p{
+    color: #C9D6E2;
+  }
+
+  .city-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .city-card{
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 28px 26px;
+  }
+
+  .city-card h4{
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+
+  .city-card p{
+    font-size: 0.88rem;
+    color: #AFC4D4;
+  }
+
+  /* ============ ABOUT / BROKERS ============ */
+  .about-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .broker-card{
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  .broker-avatar{
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--navy));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+  }
+
+  .broker-card h4{
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .broker-card .role{
+    font-size: 0.82rem;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .broker-card p.bio{
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  /* ============ CTA FINAL ============ */
+  .cta-final{
+    background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+    color: var(--white);
+    text-align:center;
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-final::before{
+    content:'';
+    position:absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(27,153,139,0.25), transparent 70%);
+    top: -200px;
+    right: -100px;
+  }
+
+  .cta-final h2{
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    font-weight: 600;
+    max-width: 18ch;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-final p{
+    margin-top: 16px;
+    color: #C9D6E2;
+    font-size: 1.05rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-final .btn-primary{
+    margin-top: 32px;
+    font-size: 1.08rem;
+    padding: 18px 34px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ FOOTER ============ */
+  footer{
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    padding: 40px 0;
+  }
+
+  .footer-inner{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-inner p{
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+  }
+
+  .footer-disclaimer{
+    margin-top: 18px;
+    font-size: 0.76rem;
+    color: #8A99A6;
+    max-width: 760px;
+    line-height: 1.6;
+  }
+
+  /* ============ FLOATING WHATSAPP ============ */
+  .float-whats{
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 200;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background: var(--teal);
+    color: var(--white);
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    box-shadow: 0 10px 30px rgba(27,153,139,0.45);
+    animation: float-in 0.6s ease 0.3s both;
+  }
+
+  @keyframes float-in{
+    from{ opacity:0; transform: translateY(20px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .float-whats svg{width:22px; height:22px;}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 880px){
+    .hero-grid{ grid-template-columns: 1fr; }
+    .card-stack{ height: 300px; max-width: 340px; margin: 0 auto; }
+    .benefit-grid{ grid-template-columns: 1fr; }
+    .steps{ grid-template-columns: 1fr 1fr; }
+    .city-grid{ grid-template-columns: 1fr; }
+    .about-grid{ grid-template-columns: 1fr; }
+    .hero{ padding: 64px 0 80px; }
+    section.block{ padding: 64px 0; }
+  }
+
+  @media (max-width: 520px){
+    .steps{ grid-template-columns: 1fr; }
+    .health-card{ width: 280px; padding: 20px; }
+    .hero-trust{ gap: 20px; }
+    .float-whats span{ display:none; }
+    .float-whats{ padding: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+    html{ scroll-behavior: auto; }
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner wrap" style="padding-left:0; padding-right:0;">
+    <a href="#topo" class="brand">
+      Dias &amp; Sales
+      <span>Corretores de Saúde</span>
+    </a>
+    <a id="whatsLink1" href="#" target="_blank" rel="noopener" class="header-cta">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.2 16.9L2 22l5.2-1.4a8.9 8.9 0 0 0 12.7-12.3ZM12 19.5a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.9.8.8-2.8-.2-.3a7.5 7.5 0 1 1 6.4 3.5Zm4.1-5.6c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1l-.7.8c-.1.1-.3.2-.5.1-1.2-.5-2.4-1.5-3.2-2.8-.1-.2-.1-.4.1-.5l.5-.7c.1-.2.1-.4 0-.5L9.6 8c-.1-.2-.3-.2-.5-.2h-.5c-.2 0-.4.1-.6.3-.2.3-.7.8-.7 1.8 0 1 .7 2 .8 2.2 1 1.5 2.2 2.6 3.8 3.3.5.2 1 .4 1.5.5.5.1 1 .1 1.4-.1.4-.2.7-.6.8-1 .1-.3.1-.6 0-.7 0-.1-.2-.2-.4-.3Z"/></svg>
+      Fale no WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Corretores credenciados Hapvida</div>
+        <h1>O plano de saúde certo, <em>sem complicação</em> e sem letras pequenas</h1>
+        <p class="lead">Cotação personalizada, comparação de tabelas e atendimento direto com você do início ao fim — sem central de atendimento, sem espera.</p>
+
+        <div class="hero-actions">
+          <a id="whatsLink2" href="#" target="_blank" rel="noopener" class="btn-primary">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.2 16.9L2 22l5.2-1.4a8.9 8.9 0 0 0 12.7-12.3ZM12 19.5a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.9.8.8-2.8-.2-.3a7.5 7.5 0 1 1 6.4 3.5Zm4.1-5.6c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1l-.7.8c-.1.1-.3.2-.5.1-1.2-.5-2.4-1.5-3.2-2.8-.1-.2-.1-.4.1-.5l.5-.7c.1-.2.1-.4 0-.5L9.6 8c-.1-.2-.3-.2-.5-.2h-.5c-.2 0-.4.1-.6.3-.2.3-.7.8-.7 1.8 0 1 .7 2 .8 2.2 1 1.5 2.2 2.6 3.8 3.3.5.2 1 .4 1.5.5.5.1 1 .1 1.4-.1.4-.2.7-.6.8-1 .1-.3.1-.6 0-.7 0-.1-.2-.2-.4-.3Z"/></svg>
+            Pedir minha cotação
+          </a>
+          <a href="#como-funciona" class="btn-ghost">Como funciona</a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-item"><strong>3</strong>cidades atendidas</div>
+          <div class="trust-item"><strong>100%</strong>atendimento direto</div>
+          <div class="trust-item"><strong>0</strong>taxa de consulta</div>
+        </div>
+      </div>
+
+      <div class="card-stack" aria-hidden="true">
+        <div class="health-card back">
+          <div class="card-top">
+            <span class="card-label">Plano Família</span>
+          </div>
+          <div class="card-name">Cobertura Nacional</div>
+          <div class="card-sub">Internação + consultas + exames</div>
+        </div>
+        <div class="health-card front">
+          <div class="card-top">
+            <span class="card-label">Plano Individual</span>
+            <svg class="card-pulse" viewBox="0 0 34 20" fill="none"><path d="M1 10h6l3-7 5 14 3-7h15" stroke="#9FD8CC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="card-name">Marcos Dias</div>
+          <div class="card-sub">Corretor credenciado · Dias &amp; Sales</div>
+          <div class="card-bottom">
+            <div>
+              <div class="label">Região</div>
+              <div class="value">SP · CE · GO</div>
+            </div>
+            <div>
+              <div class="label">Validade</div>
+              <div class="value">Vitalícia*</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BENEFITS ============ -->
+  <section class="block benefits">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-eyebrow">Por que falar com um corretor</div>
+        <h2>Você não paga mais por isso — e ganha alguém do seu lado</h2>
+        <p>A mensalidade do plano é a mesma com ou sem corretor. A diferença é ter alguém para te orientar antes, durante e depois da contratação.</p>
+      </div>
+
+      <div class="benefit-grid">
+        <div class="benefit">
+          <div class="num">01</div>
+          <h3>Comparação real</h3>
+          <p>Você recebe as opções de cobertura, carência e valores lado a lado, sem letras pequenas escondidas.</p>
+        </div>
+        <div class="benefit">
+          <div class="num">02</div>
+          <h3>Sem custo extra</h3>
+          <p>O valor do plano é definido pela operadora. Contratar com corretor não encarece nada.</p>
+        </div>
+        <div class="benefit">
+          <div class="num">03</div>
+          <h3>Suporte contínuo</h3>
+          <p>Depois que o plano é ativado, você continua tendo nosso contato direto para dúvidas e ajustes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="block" id="como-funciona">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-eyebrow">Como funciona</div>
+        <h2>Do primeiro contato até o cartão na sua mão</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <h4>Você chama no WhatsApp</h4>
+          <p>Conta sua idade, cidade e o que procura: plano individual, familiar ou empresarial.</p>
+        </div>
+        <div class="step">
+          <h4>Montamos sua cotação</h4>
+          <p>Você recebe opções de tabelas e coberturas compatíveis com seu perfil e orçamento.</p>
+        </div>
+        <div class="step">
+          <h4>Você escolhe e assina</h4>
+          <p>Cuidamos da documentação e do envio para a operadora, te orientando em cada etapa.</p>
+        </div>
+        <div class="step">
+          <h4>Plano ativo</h4>
+          <p>Acompanhamos a liberação da carteirinha e ficamos disponíveis para qualquer ajuste depois.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COVERAGE AREA ============ -->
+  <section class="block coverage">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-eyebrow">Onde atendemos</div>
+        <h2>Presença local em três capitais</h2>
+        <p>Atendimento próximo, mesmo à distância — direto pelo WhatsApp, no seu horário.</p>
+      </div>
+
+      <div class="city-grid">
+        <div class="city-card">
+          <h4>São Paulo</h4>
+          <p>Capital e região metropolitana</p>
+        </div>
+        <div class="city-card">
+          <h4>Fortaleza</h4>
+          <p>Capital e região metropolitana</p>
+        </div>
+        <div class="city-card">
+          <h4>Goiânia</h4>
+          <p>Capital e região metropolitana</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT / BROKERS ============ -->
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-eyebrow">Quem te atende</div>
+        <h2>Pessoas reais, não um robô de atendimento</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="broker-card">
+          <div class="broker-avatar">MD</div>
+          <h4>Marcos Dias</h4>
+          <div class="role">Corretor credenciado</div>
+          <p class="bio">Atende clientes em São Paulo, Fortaleza e Goiânia, com foco em planos individuais e familiares.</p>
+        </div>
+        <div class="broker-card">
+          <div class="broker-avatar">MS</div>
+          <h4>Marisol Sales</h4>
+          <div class="role">Corretora credenciada</div>
+          <p class="bio">Especialista em planos empresariais e adesão, ajudando famílias e pequenos negócios a escolher a cobertura certa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA FINAL ============ -->
+  <section class="cta-final">
+    <div class="wrap">
+      <h2>Pronto para ter um plano que faz sentido pra você?</h2>
+      <p>Resposta rápida, sem compromisso e sem letra miúda.</p>
+      <a id="whatsLink3" href="#" target="_blank" rel="noopener" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.2 16.9L2 22l5.2-1.4a8.9 8.9 0 0 0 12.7-12.3ZM12 19.5a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.9.8.8-2.8-.2-.3a7.5 7.5 0 1 1 6.4 3.5Zm4.1-5.6c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1l-.7.8c-.1.1-.3.2-.5.1-1.2-.5-2.4-1.5-3.2-2.8-.1-.2-.1-.4.1-.5l.5-.7c.1-.2.1-.4 0-.5L9.6 8c-.1-.2-.3-.2-.5-.2h-.5c-.2 0-.4.1-.6.3-.2.3-.7.8-.7 1.8 0 1 .7 2 .8 2.2 1 1.5 2.2 2.6 3.8 3.3.5.2 1 .4 1.5.5.5.1 1 .1 1.4-.1.4-.2.7-.6.8-1 .1-.3.1-.6 0-.7 0-.1-.2-.2-.4-.3Z"/></svg>
+        Falar agora no WhatsApp
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <p>© <span id="year"></span> Dias &amp; Sales Corretores de Saúde</p>
+      <p>São Paulo · Fortaleza · Goiânia</p>
+    </div>
+    <p class="footer-disclaimer">
+      Marcos Dias e Marisol Sales são corretores credenciados que comercializam planos de saúde, incluindo planos da operadora Hapvida. Esta página é de propriedade dos corretores e não é um canal oficial da operadora. Valores, carências e condições são definidos pela operadora contratada e confirmados no momento da cotação.
+    </p>
+  </div>
+</footer>
+
+<a id="whatsFloat" href="#" target="_blank" rel="noopener" class="float-whats">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.3A8.9 8.9 0 0 0 3.2 16.9L2 22l5.2-1.4a8.9 8.9 0 0 0 12.7-12.3ZM12 19.5a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.9.8.8-2.8-.2-.3a7.5 7.5 0 1 1 6.4 3.5Zm4.1-5.6c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1l-.7.8c-.1.1-.3.2-.5.1-1.2-.5-2.4-1.5-3.2-2.8-.1-.2-.1-.4.1-.5l.5-.7c.1-.2.1-.4 0-.5L9.6 8c-.1-.2-.3-.2-.5-.2h-.5c-.2 0-.4.1-.6.3-.2.3-.7.8-.7 1.8 0 1 .7 2 .8 2.2 1 1.5 2.2 2.6 3.8 3.3.5.2 1 .4 1.5.5.5.1 1 .1 1.4-.1.4-.2.7-.6.8-1 .1-.3.1-.6 0-.7 0-.1-.2-.2-.4-.3Z"/></svg>
+  <span>Fale no WhatsApp</span>
+</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Número de WhatsApp (formato internacional, sem espaços/símbolos)
+  const numero = "5585920086578";
+  const mensagem = encodeURIComponent("Olá! Vim pelo site e quero saber mais sobre os planos de saúde.");
+  const link = `https://wa.me/${numero}?text=${mensagem}`;
+
+  ["whatsLink1", "whatsLink2", "whatsLink3", "whatsFloat"].forEach(id => {
+    document.getElementById(id).href = link;
+  });
+</script>
+
+</body>
+</html>
